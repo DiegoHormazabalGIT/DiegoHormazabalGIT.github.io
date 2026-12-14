@@ -19,6 +19,7 @@
       <nav class="nav" aria-label="Principal">
         <a href="/video/">Edición de video</a>
         <a href="/qa/" aria-current="page">QA</a>
+        <a href="#hoja-de-ruta">Hoja de ruta</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
@@ -78,7 +79,67 @@
         <div><span class="ok">✓</span> sin violaciones de accesibilidad serias (axe)</div>
         <div><span class="ok">✓</span> el contacto es visible en móvil</div>
         <div><span class="ok">✓</span> sin scroll horizontal a 375 px</div>
+        <div><span class="ok">✓</span> la hoja de ruta cuenta bien los temas logrados</div>
       </div>
+    </section>
+
+    <section id="hoja-de-ruta">
+      <div class="sec-head">
+        <span class="tc q">Hoja de ruta · dic 2026 – mar 2027</span>
+        <h2>Lo que estoy profundizando ahora</h2>
+        <p class="muted">Un plan de 12 semanas para llevar mi automatización con Python, Playwright y Azure Pipelines a nivel semi senior. Cada tema termina con una evidencia concreta y lo marco como logrado solo cuando esa evidencia existe. La práctica se hace sobre código de trabajo, así que el detalle lo muestro en entrevista.</p>
+        <p class="rm-count" data-roadmap-count><strong>0 de 8</strong> temas logrados</p>
+      </div>
+      <ol class="roadmap">
+        <li class="card qtop" data-estado="en-curso">
+          <div class="rm-top"><span class="estado en-curso">En curso</span><span class="tc">15 dic – 4 ene</span></div>
+          <h3>Playwright con Python a fondo</h3>
+          <p class="muted">Locators por rol y texto, auto-waiting, assertions con expect, contextos y login con storage state.</p>
+          <p class="rm-ev"><span class="tc q">Evidencia</span> 3 tests de Selenium reescritos sin sleeps y la suite midiendo su tiempo antes y después.</p>
+        </li>
+        <li class="card qtop" data-estado="pendiente">
+          <div class="rm-top"><span class="estado pendiente">Pendiente</span><span class="tc">22 dic – 11 ene</span></div>
+          <h3>pytest y fixtures</h3>
+          <p class="muted">Scopes, conftest.py, parametrize, markers y las fixtures del plugin pytest-playwright.</p>
+          <p class="rm-ev"><span class="tc q">Evidencia</span> Un PR que mueve el setup repetido a fixtures y elimina código duplicado.</p>
+        </li>
+        <li class="card qtop" data-estado="pendiente">
+          <div class="rm-top"><span class="estado pendiente">Pendiente</span><span class="tc">12 – 25 ene</span></div>
+          <h3>Arquitectura del framework</h3>
+          <p class="muted">Page objects, datos separados de los tests, estructura de carpetas y configuración por ambiente.</p>
+          <p class="rm-ev"><span class="tc q">Evidencia</span> Page objects de las pantallas más usadas y la primera versión del README del framework.</p>
+        </li>
+        <li class="card qtop" data-estado="pendiente">
+          <div class="rm-top"><span class="estado pendiente">Pendiente</span><span class="tc">26 ene – 1 feb</span></div>
+          <h3>API testing</h3>
+          <p class="muted">APIRequestContext, preparar datos por API y validar contratos y códigos de estado.</p>
+          <p class="rm-ev"><span class="tc q">Evidencia</span> Tests de API puros y un test de UI que prepara sus datos por API.</p>
+        </li>
+        <li class="card qtop" data-estado="pendiente">
+          <div class="rm-top"><span class="estado pendiente">Pendiente</span><span class="tc">2 – 8 feb</span></div>
+          <h3>Debugging y tests intermitentes</h3>
+          <p class="muted">Trace viewer, inspector, capturas y video, causas típicas de flakiness y reintentos con criterio.</p>
+          <p class="rm-ev"><span class="tc q">Evidencia</span> Una nota de causa raíz y su fix para el test más inestable de la suite.</p>
+        </li>
+        <li class="card qtop" data-estado="pendiente">
+          <div class="rm-top"><span class="estado pendiente">Pendiente</span><span class="tc">9 – 22 feb</span></div>
+          <h3>CI en Azure Pipelines</h3>
+          <p class="muted">YAML, etapas, paralelismo, variables y secretos, artefactos y resultados JUnit; smoke separado de la regresión.</p>
+          <p class="rm-ev"><span class="tc q">Evidencia</span> Pipeline que publica resultados JUnit y traces, con el tiempo de regresión antes y después.</p>
+        </li>
+        <li class="card qtop" data-estado="pendiente">
+          <div class="rm-top"><span class="estado pendiente">Pendiente</span><span class="tc">23 feb – 1 mar</span></div>
+          <h3>Testing de funciones con IA</h3>
+          <p class="muted">Respuestas no deterministas, validar por propiedades y no por texto exacto, y riesgos del OWASP Top 10 para LLM como prompt injection.</p>
+          <p class="rm-ev"><span class="tc q">Evidencia</span> Checklist de pruebas de formato, límites y rechazo de prompt injection.</p>
+        </li>
+        <li class="card qtop" data-estado="pendiente">
+          <div class="rm-top"><span class="estado pendiente">Pendiente</span><span class="tc">2 – 8 mar</span></div>
+          <h3>Reportes, documentación y revisión</h3>
+          <p class="muted">Resultados legibles para el equipo, una guía para escribir tests y revisión de PRs de otros.</p>
+          <p class="rm-ev"><span class="tc q">Evidencia</span> Guía «cómo escribir un test» publicada, PRs revisados y una tarea de automatización delegada.</p>
+        </li>
+      </ol>
     </section>
 
     <section id="como-trabajo">

@@ -78,3 +78,32 @@ for (const path of ['/video/', '/qa/']) {
     await expect(email).toHaveAttribute('href', /^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}$/i);
   });
 }
+
+test.describe('hoja de ruta en /qa', () => {
+  const ESTADOS = ['logrado', 'en-curso', 'pendiente'];
+
+  test('cada tema tiene un estado válido, fechas y evidencia', async ({ page }) => {
+    await page.goto('/qa/');
+    const temas = page.locator('#hoja-de-ruta .roadmap > li');
+    await expect(temas).toHaveCount(8);
+    for (const tema of await temas.all()) {
+      const estado = await tema.getAttribute('data-estado');
+      expect(ESTADOS, `estado desconocido: ${estado}`).toContain(estado);
+      await expect(tema.locator(`.estado.${estado}`)).toHaveCount(1);
+      await expect(tema.locator('h3')).not.toBeEmpty();
+      await expect(tema.locator('.rm-ev')).toContainText('Evidencia');
+    }
+  });
+
+  test('el contador coincide con los temas marcados como logrados', async ({ page }) => {
+    await page.goto('/qa/');
+    const total = await page.locator('#hoja-de-ruta .roadmap > li').count();
+    const logrados = await page.locator('#hoja-de-ruta .roadmap > li[data-estado="logrado"]').count();
+    await expect(page.locator('[data-roadmap-count]')).toContainText(`${logrados} de ${total}`);
+  });
+
+  test('a lo más un tema en curso a la vez', async ({ page }) => {
+    await page.goto('/qa/');
+    expect(await page.locator('#hoja-de-ruta [data-estado="en-curso"]').count()).toBeLessThanOrEqual(1);
+  });
+});

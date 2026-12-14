@@ -196,3 +196,15 @@ ul.clean { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column
 .contact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.9rem; }
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* QA: hoja de ruta */
+.roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 720px) { .roadmap { grid-template-columns: 1fr; } }
+.rm-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rm-ev { font-size: 0.95rem; }
+.rm-count { font-family: var(--mono); font-size: 0.9rem; }
+.estado { font-family: var(--mono); font-size: 0.72rem; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.estado.en-curso { border-color: var(--teal); color: var(--teal); }
+.estado.logrado { background: var(--teal); border-color: var(--teal); color: #fff; }
+@media (prefers-color-scheme: dark) { .estado.logrado { color: #0F131A; } }
+.estado.logrado::before { content: "✓ "; }
