@@ -1,6 +1,6 @@
 # Diego Hormazábal · Portfolio
 
-Sitio personal con dos portfolios: **edición de video** para marcas de software y **QA Engineer**.
+Portfolio de **QA Automation**: Playwright (TypeScript y Python), Selenium, API testing y testing de funciones con IA.
 
 🌐 https://diegohormazabalgit.github.io
 
@@ -9,10 +9,9 @@ Sitio personal con dos portfolios: **edición de video** para marcas de software
 ## Estructura
 
 ```
-index.html        Portada con los dos caminos
-video/index.html  Portfolio de edición de video
-qa/index.html     Portfolio de QA
-assets/           Estilos, favicon y (pronto) el reel
+index.html        Portfolio: automation, IA, hoja de ruta y contacto
+qa/index.html     Redirige a / (enlaces antiguos)
+assets/           Estilos y favicon
 tests/            Suite de Playwright
 ```
 
@@ -28,7 +27,8 @@ Cada push y cada pull request corre una suite de Playwright en GitHub Actions, e
 | Enlaces | Todos los enlaces internos responden 200 y cada ancla `#` apunta a una sección real |
 | Accesibilidad | Sin violaciones WCAG 2 A/AA serias o críticas (axe-core) |
 | Responsive | Sin scroll horizontal |
-| Navegación | La portada lleva a /video y /qa |
+| Navegación | /qa/ redirige a la portada y el menú lleva a Automation e IA |
+| Hoja de ruta | Cada tema tiene un estado válido y el contador «N de 8» coincide con los logrados |
 | Contacto | El email de contacto es válido y visible |
 
 El reporte HTML queda como artefacto de cada ejecución.
@@ -42,8 +42,6 @@ npm test          # levanta un servidor en :4173 y corre la suite
 npm run serve     # solo el sitio, en http://localhost:4173
 ```
 
-## Agregar un video
+## Marcar un tema de la hoja de ruta como logrado
 
-1. Sube el archivo a `assets/` (ideal: MP4 H.264, menos de 10 MB) o publícalo en YouTube/Vimeo.
-2. En `video/index.html`, reemplaza el bloque `.thumb` de la pieza por el `<video>` o el enlace.
-3. Cambia la etiqueta `En producción` por el resultado del proyecto.
+En `index.html`, en el `<li>` del tema: cambia `data-estado="en-curso"` (o `pendiente`) por `logrado`, la clase y el texto de `.estado` a `logrado` / `Logrado`, y sube el contador «N de 8». Los tests fallan si el contador no calza.
