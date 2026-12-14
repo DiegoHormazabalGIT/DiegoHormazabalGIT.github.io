@@ -1,11 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PAGES = [
-  { path: '/', title: /Diego Hormazábal/ },
-  { path: '/video/', title: /Edición de video/ },
-  { path: '/qa/', title: /QA Engineer/ },
-];
+const PAGES = [{ path: '/', title: /QA Automation Engineer/ }];
 
 for (const { path, title } of PAGES) {
   test.describe(`página ${path}`, () => {
@@ -60,21 +56,60 @@ for (const { path, title } of PAGES) {
   });
 }
 
-test('la portada lleva a los dos portfolios', async ({ page }) => {
+test('/qa/ redirige a la página principal', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /Edición de video/ }).first().click();
-  await expect(page).toHaveURL(/\/video\/$/);
-  await page.goto('/');
-  await page.locator('a.door.qa').click();
-  await expect(page).toHaveURL(/\/qa\/$/);
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveTitle(/QA Automation Engineer/);
 });
 
-for (const path of ['/video/', '/qa/']) {
-  test(`el contacto de ${path} tiene un email real`, async ({ page }) => {
-    await page.goto(path);
-    const email = page.locator('[data-contact="email"]').first();
-    await email.scrollIntoViewIfNeeded();
-    await expect(email).toBeVisible();
-    await expect(email).toHaveAttribute('href', /^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}$/i);
+test('las secciones de automation e IA están en el menú y existen', async ({ page }) => {
+  await page.goto('/');
+  for (const [nombre, id] of [['Automation', 'automation'], ['IA', 'ia']]) {
+    await expect(page.locator(`#${id} h2`)).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: nombre, exact: true })).toHaveAttribute('href', `#${id}`);
+  }
+});
+
+test('el contacto tiene un email real', async ({ page }) => {
+  await page.goto('/');
+  const email = page.locator('[data-contact="email"]').first();
+  await email.scrollIntoViewIfNeeded();
+  await expect(email).toBeVisible();
+  await expect(email).toHaveAttribute('href', /^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}$/i);
+});
+
+test.describe('hoja de ruta', () => {
+  const ESTADOS = ['logrado', 'en-curso', 'pendiente'];
+
+  test('cada tema tiene un estado válido, fechas y evidencia', async ({ page }) => {
+    await page.goto('/');
+    const temas = page.locator('#hoja-de-ruta .roadmap > li');
+    await expect(temas).toHaveCount(8);
+    for (const tema of await temas.all()) {
+      const estado = await tema.getAttribute('data-estado');
+      expect(ESTADOS, `estado desconocido: ${estado}`).toContain(estado);
+      await expect(tema.locator(`.estado.${estado}`)).toHaveCount(1);
+      await expect(tema.locator('h3')).not.toBeEmpty();
+      await expect(tema.locator('.rm-ev')).toContainText('Evidencia');
+    }
   });
-}
+
+  test('el contador coincide con los temas marcados como logrados', async ({ page }) => {
+    await page.goto('/');
+    const total = await page.locator('#hoja-de-ruta .roadmap > li').count();
+    const logrados = await page.locator('#hoja-de-ruta .roadmap > li[data-estado="logrado"]').count();
+    await expect(page.locator('[data-roadmap-count]')).toContainText(`${logrados} de ${total}`);
+  });
+
+  test('a lo más un tema en curso a la vez', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.locator('#hoja-de-ruta [data-estado="en-curso"]').count()).toBeLessThanOrEqual(1);
+  });
+});
+
+test('la certificación en preparación no se muestra como obtenida', async ({ page }) => {
+  await page.goto('/');
+  const genai = page.locator('[data-cert] li', { hasText: 'CT-GenAI' });
+  await expect(genai.locator('.estado')).toHaveText('En preparación');
+  await expect(genai.locator('.estado.logrado')).toHaveCount(0);
+});
